@@ -67,4 +67,4 @@ The six router recipes are in `configs/training.json`. The MLP uses 20 epochs. F
 python -m unittest discover -s tests -v
 ```
 
-Development results are not independent confirmation. MPS has a known unresolved numerical-repeatability limitation; successful inference does not establish that historical training was deterministic. Portable execution and this submission's checks do not establish reproduction of all recorded experimental results.
+The bundled routers are the initial fixed-state fits; later aggregation/refinement and repeated-policy results are outside this package. Development results are not independent confirmation. Backend repeatability and an intermittent forward assertion remain unresolved limitations. Successful demo inference does not establish deterministic historical training or reproduce all recorded experimental results.
