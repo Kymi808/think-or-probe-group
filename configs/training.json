@@ -1,0 +1,127 @@
+{
+  "actions": [
+    "F",
+    "S",
+    "M",
+    "E"
+  ],
+  "features": [
+    "fast_entropy",
+    "fast_top_score_margin",
+    "history_length",
+    "history_support",
+    "retrieval_source_disagreement",
+    "ood_proxy",
+    "frequency_proxy",
+    "interest_disagreement"
+  ],
+  "router_recipes": [
+    {
+      "alpha": 1.0,
+      "id": "linear_raw",
+      "kind": "ridge",
+      "target": "raw"
+    },
+    {
+      "alpha": 1.0,
+      "id": "linear_gain",
+      "kind": "ridge",
+      "target": "gain_relative_F"
+    },
+    {
+      "depth": 3,
+      "id": "tree3_gain",
+      "kind": "tree",
+      "minimum_leaf_users": 20,
+      "target": "gain_relative_F"
+    },
+    {
+      "depth": 5,
+      "id": "tree5_gain",
+      "kind": "tree",
+      "minimum_leaf_users": 20,
+      "target": "gain_relative_F"
+    },
+    {
+      "epochs": 20,
+      "id": "mlp_raw",
+      "kind": "mlp",
+      "target": "raw",
+      "widths": [
+        32,
+        16
+      ]
+    },
+    {
+      "epochs": 20,
+      "id": "mlp_gain",
+      "kind": "mlp",
+      "target": "gain_relative_F",
+      "widths": [
+        32,
+        16
+      ]
+    }
+  ],
+  "router_optimizer": {
+    "batch": 256,
+    "checkpoint": "final epoch, no validation selection",
+    "epochs": 20,
+    "gradient_clip": 1.0,
+    "lr": 0.001,
+    "name": "AdamW",
+    "weight_decay": 0.0001
+  },
+  "component_optimizer": {
+    "batch_states": 8,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoint": "epoch10, no outcome-based early stop",
+    "epochs": 10,
+    "eps": 1e-08,
+    "gradient_clip": 1.0,
+    "lr": 0.001,
+    "name": "AdamW",
+    "weight_decay": 0.0001
+  },
+  "response": {
+    "architecture": "214+normalized_episode_depth ->64 ReLU->5 bins",
+    "batch_pairs": 1024,
+    "bins": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "calibration": "minimum categorical NLL on disjoint internal meta-train calibration users; tie first",
+    "calibration_temperatures": [
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "epochs": 10,
+    "representatives": "fit-user empirical bin mean; empty-bin midpoint"
+  },
+  "continuation": {
+    "architecture": "eight cheap features+normalized_depth+remaining_horizon ->32 ReLU->1",
+    "epochs": 10,
+    "loss": "MSE actual Fast continuation sum/horizon",
+    "training": "same permitted trajectory users; return targets only from scoped real rollouts; internal user-disjoint prediction-error evaluation"
+  },
+  "split": "meta_train for fitting; validation for evaluation only; final_test is unavailable",
+  "default_seed": 566,
+  "horizons": [
+    2,
+    5,
+    10
+  ],
+  "prefixes": [
+    0,
+    1,
+    5
+  ]
+}

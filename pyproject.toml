@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "think-or-probe"
+version = "1.0.0"
+description = "Adaptive computation, memory, and exploration for recommendation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy==2.5.3", "torch==2.14.0", "faiss-cpu==1.14.3"]
+
+[project.scripts]
+think-or-probe = "think_or_probe.cli:main"
+
+[tool.setuptools]
+license-files = ["licenses/SASRec.LICENSE", "THIRD_PARTY_NOTICES.md"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
