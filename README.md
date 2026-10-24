@@ -4,7 +4,7 @@ A recommender chooses whether to use its Fast ranking (**F**), spend extra neura
 
 ## Setup
 
-Use Python 3.11 or newer. Get the separate `think-or-probe-bundle` folder and keep it outside this repository.
+Use Python 3.11 or newer. Download the [model/data bundle](https://github.com/Kymi808/think-or-probe-group/releases/tag/v1.0.0) and extract it beside this repository. Keep the `think-or-probe-bundle` folder outside Git. Repository access is required for the download.
 
 ```bash
 python -m venv .venv
