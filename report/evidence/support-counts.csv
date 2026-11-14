@@ -1,0 +1,65 @@
+question,system,comparator,reward,net,denominator
+fixed,original,F then F,0,0,54
+fixed,original,FS,0,0,54
+fixed,original,FE,0,0,54
+fixed,original,FSM,0,0,54
+fixed,original,FSE,0,0,54
+fixed,original,FME,0,0,54
+fixed,original,S then F,0,12,54
+fixed,original,E then F,4,42,54
+fixed,adapt_S_only,F then F,2,0,54
+fixed,adapt_S_only,FS,0,4,54
+fixed,adapt_S_only,FE,2,0,54
+fixed,adapt_S_only,FSM,0,0,54
+fixed,adapt_S_only,FSE,0,0,54
+fixed,adapt_S_only,FME,2,0,54
+fixed,adapt_S_only,S then F,0,18,54
+fixed,adapt_S_only,E then F,1,37,54
+fixed,adapt_E_only,F then F,4,4,54
+fixed,adapt_E_only,FS,5,5,54
+fixed,adapt_E_only,FE,0,0,54
+fixed,adapt_E_only,FSM,5,5,54
+fixed,adapt_E_only,FSE,0,0,54
+fixed,adapt_E_only,FME,0,0,54
+fixed,adapt_E_only,S then F,6,17,54
+fixed,adapt_E_only,E then F,0,36,54
+fixed,adapt_S_and_E,F then F,7,2,54
+fixed,adapt_S_and_E,FS,4,2,54
+fixed,adapt_S_and_E,FE,2,0,54
+fixed,adapt_S_and_E,FSM,4,2,54
+fixed,adapt_S_and_E,FSE,0,0,54
+fixed,adapt_S_and_E,FME,0,0,54
+fixed,adapt_S_and_E,S then F,11,26,54
+fixed,adapt_S_and_E,E then F,0,36,54
+repeated,original,Always F,0,0,54
+repeated,original,FS,0,0,54
+repeated,original,FE,0,0,54
+repeated,original,FSM,0,0,54
+repeated,original,FSE,0,0,54
+repeated,original,FME,0,0,54
+repeated,original,Always S,0,18,54
+repeated,original,Always E,1,46,54
+repeated,adapt_S_only,Always F,25,34,54
+repeated,adapt_S_only,FS,1,0,54
+repeated,adapt_S_only,FE,20,17,54
+repeated,adapt_S_only,FSM,0,0,54
+repeated,adapt_S_only,FSE,0,0,54
+repeated,adapt_S_only,FME,18,17,54
+repeated,adapt_S_only,Always S,0,10,54
+repeated,adapt_S_only,Always E,22,50,54
+repeated,adapt_E_only,Always F,12,28,54
+repeated,adapt_E_only,FS,12,8,54
+repeated,adapt_E_only,FE,0,0,54
+repeated,adapt_E_only,FSM,12,8,54
+repeated,adapt_E_only,FSE,0,0,54
+repeated,adapt_E_only,FME,0,0,54
+repeated,adapt_E_only,Always S,14,33,54
+repeated,adapt_E_only,Always E,0,36,54
+repeated,adapt_S_and_E,Always F,27,35,54
+repeated,adapt_S_and_E,FS,10,4,54
+repeated,adapt_S_and_E,FE,14,10,54
+repeated,adapt_S_and_E,FSM,7,3,54
+repeated,adapt_S_and_E,FSE,0,0,54
+repeated,adapt_S_and_E,FME,16,15,54
+repeated,adapt_S_and_E,Always S,4,15,54
+repeated,adapt_S_and_E,Always E,1,38,54

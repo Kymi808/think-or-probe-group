@@ -1,0 +1,9 @@
+{
+  "clean_package_build": "pass",
+  "manifest_files_verified": 38,
+  "regenerated_tables_and_csv": "byte-identical",
+  "pdf_text": "identical",
+  "no_external_campaign_artifacts_needed": true,
+  "numerical_checks": "pass",
+  "initial_check_correction": "Explicit export ordering preserves CSV row order across canonical JSON reload; no scientific values changed."
+}

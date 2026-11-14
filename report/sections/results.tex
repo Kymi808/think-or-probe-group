@@ -1,0 +1,110 @@
+\section{Results}
+\label{sec:results}
+\subsection{Original resources: immediate and future utility can disagree}
+Table~\ref{tab:original} reports the original resource interventions followed by Fast. At prefix zero and horizon five, S has an immediate advantage of 0.005500, but a continuation difference of $-0.022062$, yielding a total disadvantage of approximately $-0.01656$. The correct interpretation is a downstream loss under this continuation, not a claim that Slow's immediate recommendation is necessarily worse. The sign and magnitude differ at later prefixes. The state update and removal of a served item make that decomposition necessary.
+
+\begin{table}[tb]
+\centering\small\resizebox{\linewidth}{!}{\input{tables/original-components.tex}}
+\caption{Original first-resource intervention followed by Fast. Returns are summed capped utility; differences compare S with F. Values average the three component seeds and validation users. These are fixed-continuation outcomes, not repeated constant policies.}
+\label{tab:original}
+\end{table}
+
+These results also explain why initial single-state performance cannot settle the repeated-routing question. Small differences in early item selection can alter later histories and candidate availability. Conversely, a positive mean at a later prefix does not establish a mechanism unless its uncertainty, seed behavior, and matched controls support that interpretation. All initial-resource controls, including target-attention and expansion comparisons, remain in the aggregate evidence.
+
+The saved opportunity audit covers 10,782 retained starting states across meta-training and validation. Both the mean best available-catalog utility and the mean best primary-pool utility are 1.0. This pooled descriptive result indicates capped-reward opportunity already present in the candidate pool; it does not imply that the policy can identify the best item without hidden labels. Mean source counts are approximately 1.96 dense, 77.19 co-visitation, 98.50 popularity, and 45.44 category candidates before interpreting source overlap. These are overlapping source contributions, not additive distinct-pool sizes. The dense retriever's auxiliary next-item improvement therefore should not be assumed to dominate the Small-Matrix opportunity available to the final router.
+
+\subsection{Overview of the full routing matrix}
+Table~\ref{tab:counts} counts settings meeting the saved development criteria for the full FSME router versus selected comparators. Each system/evaluation row has 54 settings. The table separates raw reward from the net objective because expensive resources may be rejected on cost even when their reward is competitive.
+
+\begin{table}[tb]
+\centering\small\resizebox{\linewidth}{!}{\input{tables/support-counts.tex}}
+\caption{Number of supported full-router improvements out of 54 settings per row, shown as \textbf{reward/net objective}. F, S, and E denote first-resource-then-Fast policies in fixed evaluation and constant policies in repeated evaluation. FS, FE, FSM, FSE, and FME are separately fitted reduced routers. Counts share users and models and are not independent trials. Zero does not establish equivalence.}
+\label{tab:counts}
+\end{table}
+
+The original-component full router has no supported advantage over Fast, FS, FE, or any three-resource router in either evaluation question. Cost-aware routing does outperform expensive always-resource alternatives in some settings, which is a different and weaker statement than surpassing a strong allocation frontier.
+
+Adaptation changes the picture. For repeated routing, adapted S meets the criteria versus Fast in 25 reward and 34 net comparisons; adapted E does so in 12 and 28; combined adaptation does so in 27 and 35. For fixed initial-resource evaluation, the corresponding reward counts are only 2, 4, and 7. This is consistent with useful adapted decisions accumulating during repeated use, but the two experiments have different policy interventions and should not be read as a paired significance test of ``repeated minus fixed.''
+
+Across all 432 settings, 109 have at least one supported reward comparison and 368 have at least one supported net-objective comparison. The latter is the net-objective count summarized in campaign closeout. The union is 372. None has supported superiority over every declared comparator on reward, and none does on net objective. Broad wins against at least one alternative are therefore compatible with no established overall dominance. The net-objective count is also driven by easy comparators: uniform random routing is beaten on net objective in 324 settings and always-E in 321, compared with 103 settings against Fast. The 109 settings with a supported reward comparison are the more informative headline.
+
+Most notably, all full-versus-FSE entries are zero for every system and evaluation question. Memory's incremental necessity is not established. This does not mean Memory is mathematically redundant, equivalent, or useless in every recommendation setting. It means that adding this primary Memory action to the tested FSE alternatives did not meet the declared criteria in this study. Figure~\ref{fig:grid} shows the full repeated-routing grid against Fast. Supported cells cluster in the adapted systems at zero or low compute price and largely disappear at compute price 0.01.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=\linewidth]{figures/repeated-grid.pdf}
+\caption{Complete repeated-routing grid: full FSME reward minus Fast, divided by horizon. Rows cover every system and training exposure; columns cover all horizons and price pairs. Black dots mark saved supported contrasts. The figure displays the full grid rather than selecting a favorable price. Color represents reward, not net objective; intervals and seed values are retained in the supplements.}
+\label{fig:grid}
+\end{figure}
+
+\subsection{A common five-step illustration}
+To make the magnitude interpretable, we examine resource-mixture training, five scored steps, and zero prices. This slice was already used during development and is an illustration, not a newly selected primary winning configuration. The complete primary-horizon grid appears in Appendix~\ref{app:grid}, and the supplement retains the secondary horizons.
+
+Fast returns 4.453285. Full FSME returns 4.470250 with original components, 4.522647 with adapted S, 4.536392 with adapted E, and 4.542107 with both. Relative to Fast, the descriptive changes are approximately 0.38\%, 1.56\%, 1.87\%, and 1.99\%. The original difference is unsupported; the three adapted differences meet the saved criteria in this slice. Percentages describe the ratio of mean total rewards, not a new user-level estimand.
+
+The stronger comparisons are much tighter. With combined adaptation, FE returns 4.536164, always-S returns 4.531480, and always-E returns 4.538749. The full-minus-FE difference is 0.005944, with nominal adjusted interval $[-0.036237,0.048024]$. Full-minus-FS is 0.033548 with interval $[-0.005482,0.069453]$. Full-minus-always-E is only 0.003359 and is also unsupported. Thus the approximately 2\% gain over Fast should not be presented as an approximately 2\% gain due specifically to four-way routing. Figure~\ref{fig:paired} shows these contrasts: intervals against Fast clear zero for every adapted system, while most intervals against FS and FE do not. Tables~\ref{tab:casepolicies} and~\ref{tab:pairedcase} in Appendix~\ref{app:case} give the full policy values and per-seed differences.
+
+In the adapted-E system the full router is almost indistinguishable from FE. The absolute full-minus-FE reward difference has a median of 0.003 and a maximum of 0.018 across all 54 repeated settings, and it is never supported. In that system the router effectively uses only Fast and Explore.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=\linewidth]{figures/paired-effects.pdf}
+\caption{Illustrative resource-mixture, five-step, zero-price repeated comparison. Points are full-router paired reward differences; bars are the saved nominal family-adjusted bootstrap intervals. Positive gains over Fast coexist with intervals crossing zero against reduced routers. Extreme-tail resolution and reused validation limit inference as described in Section~\ref{sec:evaluation}.}
+\label{fig:paired}
+\end{figure}
+
+Seed variability is material. In the combined system, full-minus-Fast differences are $-0.014680$, $+0.088595$, and $+0.192552$ for component seeds 566, 567, and 568. The average passes the declared two-of-three component rule, but one component seed is negative. Reporting only the mean would hide an important reproducibility dimension. The pattern is systematic: component seed 566 has the lowest full-minus-Fast reward in 126 of the 162 adapted repeated settings. Router-seed variability is retained separately and is not a substitute for component retraining variability.
+
+\subsection{Prices change the policy and the relevant comparison}
+At zero prices in the same combined-system slice, the full router chooses F for 24.38\% of decisions, S for 30.56\%, M for 0.39\%, and E for 44.67\%. At compute price 0.001 and information price zero, those rates become 45.55\%, 52.89\%, 1.56\%, and 0\%. The policy responds to the accounted expense of Explore by relying principally on Fast and adapted Slow (Figure~\ref{fig:actions}).
+
+At that positive compute price, the full policy's raw return is 4.516689 and its net objective is 4.424661, compared with Fast's 4.453285 and 4.359887. These differences meet the frozen criteria. Yet always-adapted-S has return 4.531480 and net objective 4.433222 in the same comparison, both descriptively higher than the full router. The full-versus-FS contrast also remains unsupported. A favorable comparison with Fast is therefore insufficient to prescribe the most complex policy. Across all 54 combined-system repeated settings, always-adapted-S has higher reward than the full router in 20 and higher net objective in 8. Figure~\ref{fig:costquality} makes the same point: the low-cost router operating points sit below the always-S point, and the routers do not fill the cost range between roughly 100 and 2,000 milliseconds.
+
+The recorded zero-price combined policy accounts for approximately 2,218.10 milliseconds per five-step episode, versus 3,203.38 for FE and 4,591.12 for always-E. Those are saved instrumented episode costs, not production latency measurements. Collection regimes, contention, and startup behavior differ, and even the same Fast reward has different measured cost across system runs. The numbers support interpretation of the recorded objective; they do not establish a clean cross-system hardware speedup. The size of this timing noise matters for net-objective comparisons. In the five-step mixture slice, always-F has identical reward (4.45328) in all four systems, but its recorded cost is 72.5, 91.8, 97.2, and 93.4 milliseconds. At compute price 0.001 that difference alone moves net objective by up to 0.025, comparable to many reported net-objective contrasts.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=.96\linewidth]{figures/recorded-cost-quality.pdf}
+\caption{Recorded compute--reward operating points for combined adaptation, resource-mixture training, and five-step repeated routing. All six price pairs are shown for each named router; overlapping points are retained in the supplement. Crosses show constant policies. This is a descriptive view of saved instrumented costs, not a production-latency frontier or a newly selected deployable mixture. Costs are on a logarithmic axis; no uncertainty or hardware-normalized dominance is implied.}
+\label{fig:costquality}
+\end{figure}
+
+\begin{figure}[tb]
+\centering\includegraphics[width=\linewidth]{figures/action-rates.pdf}
+\caption{All-step full-router action frequencies for resource-mixture training, five scored steps, and information price zero. Compute prices are applied to the saved cost model. The disappearing Explore share at positive prices illustrates resource substitution, not evidence that feedback is unavailable to other actions.}
+\label{fig:actions}
+\end{figure}
+
+\subsection{Training exposure and scored horizon}
+Figure~\ref{fig:exposure} displays every system and exposure at zero prices, normalizing reward differences by scored horizon for descriptive comparison. Variation across Fast occupancy, mixture, and aggregation is retained; the report does not select the best arm using validation. One aggregation round does not guarantee improvement in every setting. Its effect combines changed state coverage, continuation targets, and finite fitted models, so a single curve cannot isolate which factor matters.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=.96\linewidth]{figures/exposure-horizon.pdf}
+\caption{Repeated full-router reward gain per recommendation over Fast at zero prices, across all three scored horizons and training exposures. Lines are descriptive means, not simultaneous confidence bands. Shared users and fitted models make adjacent points dependent.}
+\label{fig:exposure}
+\end{figure}
+
+The fixed five-step combined system illustrates the limited aggregation effect: full-router gains over Fast are approximately 0.022060, 0.042186, and 0.029266 for Fast occupancy, mixture, and aggregation. These are first-resource-then-Fast outcomes and are not the repeated curves in Figure~\ref{fig:exposure}. The mixture arm's larger observed mean is not authorization to discard other arms or claim that mixture training is universally optimal.
+
+\subsection{Mechanism attribution remains unestablished}
+Table~\ref{tab:attribution} summarizes the central matched attribution families. Full-history Slow has a positive mean over its null control in only 6 of 27 settings and no supported contrast. Both new Memory comparisons also have no supported contrast. Combined Explore planning is descriptively positive over greedy in 23 of 27 settings, but none meets the saved adjusted criterion. The observed-versus-withheld contrast is positive in 10 of 27, again with none supported. Figure~\ref{fig:attribution} shows every setting. Full history is not only unhelpful on average but sometimes clearly harmful to Slow: the worst full-minus-null cell is $-0.0345$ reward per recommendation (router aggregation, prefix 5, $H=2$).
+
+\begin{table}[tb]
+\centering\small\input{tables/attribution.tex}
+\caption{Matched attribution outcomes. These compare independently fitted controls and Explore interventions, not merely the full router against Fast. Positive counts ignore uncertainty and the practical/seed rule; supported counts apply the saved rule. New Memory attribution heads are separate from the original Memory action used by the routers.}
+\label{tab:attribution}
+\end{table}
+
+\begin{figure}[tb]
+\centering\includegraphics[width=\linewidth]{figures/attribution-grid.pdf}
+\caption{All 27 settings for each central matched attribution contrast, normalized by horizon. No displayed contrast meets the frozen support criterion. Positive descriptive regions, especially planning versus greedy, are retained rather than erased by the aggregate negative decision. The withheld event changes both item and utility history context.}
+\label{fig:attribution}
+\end{figure}
+
+These are informative failures to establish the proposed mechanisms, not equivalence tests. The null-history control's effective capacity differs; Memory support can be sparse; Explore's continuation estimate is approximate; and family-adjusted intervals are conservative and poorly resolved at their extreme tails. Still, an explanation that assumes extra history, collaborative evidence, or probe feedback is already known to help is stronger than these data justify.
+
+\subsection{Saved-evidence diagnostic investigation}
+A separate post-hoc audit examined 405 saved zero-price fixed-evaluation artifacts, covering 27 adapted system/exposure/horizon settings. It checked finite outputs, action-column mappings, predicted argmax against saved choices, label selection, state alignment, artifact/journal hashes, oracle arithmetic, and the recovered uncertainty-policy serialization. No new predictions or response reads were needed. All inspected artifacts passed those arithmetic and binding checks. This bounded result does not certify every possible implementation path.
+
+The same audit compared predicted resource gains against realized first-resource gains. Across the 27 settings, median descriptive Pearson correlations were 0.03235 for S, 0.01891 for M, and 0.10222 for E. Ranges were $[-0.00775,0.09944]$, $[-0.01650,0.07102]$, and $[0.02092,0.24069]$, respectively. These pooled diagnostics retain seed copies but do not treat them as independent observations or conduct a significance test. They demonstrate weak realized-gain predictability in the fitted representations, without identifying whether features, model class, sample size, or irreducible outcome variation is responsible.
+
+The full router captured approximately 3.8--26.4\% of the realized first-resource oracle headroom in those settings. The remaining gap is not necessarily learnable. The oracle knows realized counterfactual outcomes unavailable at decision time, while the router sees a restricted set of cheap summaries.
+
+For selected combined-Explore choices, predicted future utility exceeded realized future utility by approximately 0.068885, 0.051602, and 0.066019 across the three exposure arms; future-return RMSE was approximately 0.515, 0.522, and 0.515 over four steps. These are errors in a continuation approximation, not direct estimates of epistemic uncertainty. The audit also verified a bounded sample of observed/withheld pairs: the control preserved the first reward and served-item removal while omitting the event. This supports the implemented semantics, but not a narrower reward-only causal interpretation.

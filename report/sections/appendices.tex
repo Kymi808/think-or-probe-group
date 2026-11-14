@@ -1,0 +1,130 @@
+\section{Notation and interpretation guide}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.75\linewidth}}
+\toprule Symbol/term & Meaning \\\midrule\endhead
+$s_t$ & Permitted auxiliary history, revealed events, request index, and availability/served-item state. \\
+$r(u,i)$ & Fixed recorded capped watch-ratio utility for an available pair. \\
+$H$ & Total scored recommendations, including the first; evaluated at 2, 5, and 10. \\
+Prefix $p$ & Number of Fast-generated Small reveals before evaluation, at 0, 1, or 5; not total history length. \\
+$L$ & Explore planning horizon; may differ from $H$ and from the number of scored steps remaining. \\
+$B$ & Safe candidate planning budget, 4 or 16 depending on the frozen Explore variant. \\
+F/S/M/E & Fast, additional Slow history processing, collaborative Memory, and Explore planning. \\
+FSME / FS / FE & Learned routers over their named action sets; each reduced router is fitted separately. \\
+$Q_H^{a\rightarrow\pi_0}$ & Initial resource return under a specified continuation, not necessarily the value of the deployed repeated policy. \\
+$C_H$ & Accounted episode compute in milliseconds under the corresponding saved timing scope. \\
+$N_{E,H}$ & Count of deliberate E selections; other actions still receive feedback. \\
+$J_H$ & Reward minus priced compute and deliberate-probe count. \\
+Support & Saved practical-effect, nominal adjusted-interval, and seed criterion; not independent confirmation. \\
+Integrity pass & Evidence and execution checks passed; not a positive scientific result or backend repair. \\
+\bottomrule
+\end{longtable}
+\addtocounter{table}{-1}
+
+\section{Finite experimental sequence and historical context}
+\label{app:sequence}
+The experiment has a staged implementation, but the manuscript organizes results by research question. The following map explains how the components and evidence relate without treating operational stage names as separate scientific hypotheses.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.68\linewidth}}
+\toprule Stage family & Purpose and completed output \\\midrule\endhead
+Data and representation & Freeze response semantics, user partitions, structural availability, auxiliary sequence views, backbone and dense retrieval. Preserve separate baseline/reproduction studies. \\
+Original F/S/M/E & Fit and qualify the original shared Fast model, residual Slow and Memory paths, and original response planner under historical rules. \\
+A: decomposition & Compare original first resources with common Fast continuation; measure immediate/future effects, opportunity, and matched initial states. \\
+B: original routers & Fit the six-recipe router grid on Fast occupancy and mixture states; collect one bounded router-aggregation round and refit. \\
+B: evaluations & Evaluate original-component first-resource and actual repeated policies with all declared prices and controls. \\
+C: adapted components & Collect permitted updated-state training inputs, fit adapted S/E and matched attribution controls, and prepare nested excluded-user predictions. \\
+C: labels and routers & Generate matched action labels without selector-user or held-fold component leakage, then fit the same cheap-router recipe grid. \\
+C: aggregation/refinement & Collect a bounded adapted-policy state distribution using held-out collection routers, then fit the prescribed final refinements. \\
+C: diagnostics & Evaluate history, Memory, response-model/planning, candidate-budget, and withheld-event attribution, plus calibration. \\
+C: evaluations & Evaluate each adapted system for first-resource and actual repeated routing across the full grid. \\
+Serving and closeout & Execute local integration/failure checks; audit saved evidence; assemble all reports; verify protected history and final suite/qualification records. \\
+\bottomrule
+\end{longtable}
+\addtocounter{table}{-1}
+
+All these development families completed. Their completion does not amend the earlier stop rules. Original G3 failed; original and follow-up numeric G4 passed without established Memory-specific attribution; G5 and G6 failed. The old reduced-action rule admitted F only, and the historical router/final evaluation was not run under those gates. The later development study explicitly investigated F/S/M/E diagnostically while preserving those decisions. This distinction prevents a later favorable cell from being used to rewrite a failed historical hypothesis.
+
+Earlier small pilots, environment investigations, and the separate bounded smoke experiment are not pooled into the final development estimates. Their role is provenance, not extra independent statistical evidence. No unavailable final-test result is filled by a development result.
+
+\section{Frozen recipe details}
+\label{app:recipes}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.63\linewidth}}
+\toprule Component & Frozen choices relevant to reproduction \\\midrule\endhead
+Backbone & Width 64, two blocks, four heads, maximum 100 events; utility-aware inputs; dropout 0.1 during historical fitting; single-interest learned-query pooling. \\
+Selected dense follow-up & One adapted top block and final norm; three full epochs per seed; new/adapted learning rates $10^{-3}/10^{-4}$; temperature 0.07; 512 sampled negatives; batch 256. \\
+Fast & 214 features; parallel rank-16 two-layer cross network and 128/64 MLP; sigmoid-MSE; original selected checkpoint frozen. \\
+Slow & 214-to-64 projection; two four-head candidate/history layers; 64/128/64 feed-forward residuals; final projection zero initialization; request-bound K/V reuse. \\
+Adapted residual fits & Ten epochs, AdamW $10^{-3}$, weight decay $10^{-4}$, betas $(0.9,0.999)$, epsilon $10^{-8}$, clip 1, eight states/batch; final epoch retained. \\
+Response & 215-to-64-to-5 network; ten epochs; 1,024 pairs/batch; fixed five bins; fit-user bin means and separate internal calibration. \\
+Continuation & Ten inputs to width 32 to one; MSE on normalized actual Fast continuation; ten epochs. \\
+Memory diagnostic & 224-input architecture for full/global/none heads; same fitting order, initialization policy, objective, and budget. \\
+Router MLPs & Eight inputs, widths 32/16; raw or F-relative gain targets; 20 epochs; batch 256; AdamW $10^{-3}$; weight decay $10^{-4}$; clip 1. \\
+Router linear/trees & Ridge $\alpha=1$ on raw/gain targets; gain trees depth 3/5, 20-user minimum leaves, nine training-only quantile cuts. \\
+Recipe selector & 789 fit users, 198 selector users; raw-Q user-macro MSE; equal seed means; frozen-order ties. \\
+Costs & Training candidate-count tertiles; median horizon-level cost and expected probe count; no validation fitting. \\
+Calibration & Last 20\% by frozen hash order within permitted users; response temperatures 0.5/0.75/1/1.5/2; minimum categorical NLL. \\
+Aggregation & One five-step trajectory per meta-training user/component seed from held-out initial mixture router; router seed 566; prices $(0.001,0)$; one refinement round. \\
+\bottomrule
+\end{longtable}
+\addtocounter{table}{-1}
+
+The two response/planning axes are deliberately separated. The five declared Explore variants are: original response with $B=4,L=2$; updated response with $B=4,L=2$; updated response with $B=4,L=5$; updated response with $B=16,L=2$; and updated response with $B=16,L=5$. The last is the combined adapted E used by the router systems. All use the same safe-pool margin of 0.05. Expanding both budget and horizon is not a pure information-model intervention.
+
+The matched Memory global control retains fields 5, 6, and 9, zeros fields 0--4 and 7, and fixes field 8 to one. The no-memory control zeros all fields except field 8, performs no query, and accepts an absent bank. These index definitions refer to the frozen ten-field Memory feature schema; the general claim is a matched global/no-retrieval comparison, not that arbitrary fields may be removed from a later implementation.
+
+\section{Execution pseudocode and invariants}
+The following pseudocode describes the evaluated boundaries; it is not a new runner or substitute for the qualified implementation.
+\begin{quote}\ttfamily\small
+For each fixed system, exposure, horizon, price, and seed:\\
+\hspace*{1em}Load the selected frozen components and fitted router.\\
+\hspace*{1em}For every matched validation user and starting prefix:\\
+\hspace*{2em}Clone the permitted initial state for each policy.\\
+\hspace*{2em}For exactly H scored steps:\\
+\hspace*{3em}Build shared candidates and cheap features from observed state.\\
+\hspace*{3em}Choose one resource without evaluator-owned labels.\\
+\hspace*{3em}Execute only that resource and serve one eligible item.\\
+\hspace*{3em}Reveal its real response through the permitted reader.\\
+\hspace*{3em}Record reward, costs, resource, state identity, and feedback.\\
+\hspace*{3em}Remove the item; update history; invalidate request caches.\\
+\hspace*{2em}Commit the complete unit transactionally.\\
+After complete collection, verify coverage and assemble paired reports.
+\end{quote}
+
+For first-resource evaluation, the resource decision is made only at the first step and the continuation is Fast. For hypothetical Explore computation, state cloning precedes the synthetic bin observation, and that observation cannot reach the real feedback writer. For withheld-event controls, the same served item and reward are retained, with a separate served-item record replacing the appended event. These distinct paths must not be collapsed into a generic state update that silently invents a response.
+
+Finite scores and outputs, required CPU/MPS placement, detached CPU training inputs, frozen encoder parameters, valid histories/masks, candidate eligibility, and no repeated served item remain correctness requirements. Journal and artifact identities determine whether saved work can be reused. A model checkpoint without its matching state/fold/horizon/reward identity is insufficient evidence for reuse.
+
+\section{Detailed five-step policy and seed comparisons}
+\label{app:case}
+Table~\ref{tab:casepolicies} shows the common mixture illustration in more detail. The zero-price reward columns and positive-price net column refer to different price-conditioned learned policies. Constant-policy reward can stay the same while its net objective changes. The table does not imply that a zero-price router's actions were simply repriced without rerouting.
+\begin{table}[p]
+\centering\small\input{tables/case-policies.tex}
+\caption{Resource-mixture, five-step repeated evaluation. Immediate/future/total columns use prices $(0,0)$; the final column uses $(0.001,0)$ and the corresponding policy choices. Constant S/E use the named system's components. Full policy and seed details remain in the supplement.}
+\label{tab:casepolicies}
+\end{table}
+\begin{table}[p]
+\centering\small\resizebox{\linewidth}{!}{\input{tables/paired-case.tex}}
+\caption{Paired full-minus-comparator reward differences for the zero-price mixture illustration. Seed columns retain the three component means. Intervals are the saved nominal family-adjusted endpoints, not exact simultaneous coverage guarantees.}
+\label{tab:pairedcase}
+\end{table}
+\clearpage
+
+\section{Complete primary-horizon comparison grid}
+\label{app:grid}
+The following tables retain every system, exposure, and price at the primary five-step horizon. Full R is total reward, Full J is the priced objective, and differences compare the full FSME router with F, FS, and FE. An asterisk marks a saved supported \emph{reward} contrast only. It does not mark the net-objective column. All other comparators, horizons, intervals, seeds, and resource rates remain in the supplementary files.
+\input{tables/full-h5-grid.tex}
+
+\section{Supplementary evidence dictionary}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}}
+\toprule File & Contents and scope \\\midrule\endhead
+\code{evidence/summary.json.gz} & Aggregate source projection: all 432 settings, all policy statistics and paired contrasts, per-prefix/seed summaries, cost envelopes, original component results, attribution and calibration, serving profiles, and qualification metadata. No per-user response records. \\
+\code{evidence/policy-results.csv} & 6,912 policy entries. Explicit fixed/repeated semantics, immediate/future/total utility, ordinary intervals, net objective, compute/probe costs, resource rates, and seed summaries. \\
+\code{evidence/paired-comparisons.csv} & Full-minus-comparator contrasts, ordinary/adjusted intervals, family sizes, practical thresholds, saved support decisions, and component/router seed differences. Repeated warm-cost sensitivity is retained separately. \\
+\code{evidence/attribution.csv} & All saved matched attribution contrasts with arm, prefix, horizon, immediate/future decomposition, adjusted intervals, and saved support flags. \\
+\code{evidence/support-counts.csv} & Exact counts used in the overview table; counts are correlated settings rather than independent replication units. \\
+\code{evidence/source-manifest.json} & Original aggregate metric/audit and historical method-source file names, byte sizes, and SHA-256 identities. This binds the export to saved evidence without distributing raw data or private paths. \\
+\code{scripts/export_evidence.py} & Read-only aggregate export and table construction. Default use rebuilds from the packaged snapshot; an explicit campaign path is required to re-export. \\
+\code{scripts/figures.py} & Recreates the seven vector figures from aggregate evidence; no inference, training, response access, or statistical reselection. \\
+\code{scripts/validate.py} & Checks numerical identities, matrix coverage, preserved support decisions, required privacy constraints, and generated-output consistency. \\
+\bottomrule
+\end{longtable}
+
+The printed primary grid is a navigation aid, not a replacement for the full numerical supplement. No unprinted secondary horizon or failed comparison is discarded. Figure/table generation preserves the saved statistics; it does not recompute bootstrap endpoints using a new draw budget or relabel a historical decision.

@@ -1,0 +1,199 @@
+{
+  "files": [
+    {
+      "path": "main.tex",
+      "bytes": 3657,
+      "sha256": "1f0bc542d5c0cd31e86d1fddedce104e7006c0fbc387cea8937370571faf962e"
+    },
+    {
+      "path": "references.bib",
+      "bytes": 4018,
+      "sha256": "b905e8816fae5c0b3f477d72c4bda0c278fd33bd9323cc58eec3b2fb7573143c"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 2302,
+      "sha256": "80ab83cf6e04e6fa6ea287a2d814a835ec261f0e64fffc3731a9aa4a9d75051d"
+    },
+    {
+      "path": "Makefile",
+      "bytes": 324,
+      "sha256": "741e9e7d24a4c12bef389465dd7b969904c023cdf254ebe13a0667446ec45b61"
+    },
+    {
+      "path": "requirements-report.txt",
+      "bytes": 32,
+      "sha256": "0a8b47ddc92915f16a905da39abd7fde1479ab8d5ec58f42a337afe2e0e3c288"
+    },
+    {
+      "path": "Think-or-Probe-Report.pdf",
+      "bytes": 495776,
+      "sha256": "9a7ce3ac9c7907359ecd00faad0cf30bd06a61a740dff431895fc53da1c6aebb"
+    },
+    {
+      "path": "sections/appendices.tex",
+      "bytes": 14183,
+      "sha256": "ec9ce09ced69d17f171365d4419192889f39552c5865a8f547613018317721af"
+    },
+    {
+      "path": "sections/discussion.tex",
+      "bytes": 11994,
+      "sha256": "adf707b11bafefe558f1946b890b74175dde1707b70d78276d82b7d29df2a38d"
+    },
+    {
+      "path": "sections/evaluation.tex",
+      "bytes": 7562,
+      "sha256": "d29863be655de1cbbcce861c2d50def50538c26bef21d5556caf15a76902f965"
+    },
+    {
+      "path": "sections/introduction.tex",
+      "bytes": 9368,
+      "sha256": "070bdc4b8026eb252524312953795fdaedf6301763074a1a99ebe97c03de5947"
+    },
+    {
+      "path": "sections/method.tex",
+      "bytes": 14904,
+      "sha256": "856dd858b7db736edfe4d2c6e76993faad9b090ac728bad1dae96798c92b54fd"
+    },
+    {
+      "path": "sections/reproducibility.tex",
+      "bytes": 7592,
+      "sha256": "d95553ac7cc709da90ff69be4627d837b922336ff7282fd215d5ae0e99a5db85"
+    },
+    {
+      "path": "sections/results.tex",
+      "bytes": 15727,
+      "sha256": "abee75ff0a00f5a98c4656cc2b1f53d769813ef03065f78619162fdb49487326"
+    },
+    {
+      "path": "sections/training.tex",
+      "bytes": 9073,
+      "sha256": "03174b5488cbc5188f63c0d137a541db764d500d0eaf937d1e147501c4cf9443"
+    },
+    {
+      "path": "tables/attribution.tex",
+      "bytes": 338,
+      "sha256": "816f67fee828c3955ddf112d84518799ae4b27b92c59c06e9366776ef41a16c6"
+    },
+    {
+      "path": "tables/case-policies.tex",
+      "bytes": 1873,
+      "sha256": "ed9c8985a4863e433ee80c0004b1d17ff9b66864a3f0e136cf1f02c91d290aaf"
+    },
+    {
+      "path": "tables/full-h5-grid.tex",
+      "bytes": 12771,
+      "sha256": "980e1bff6028e7189116a1692f62db7ba1757780a4cd6f2346fca0f8b6d36d40"
+    },
+    {
+      "path": "tables/original-components.tex",
+      "bytes": 786,
+      "sha256": "c2aade387704b667dec283b9c28b73574a99cdbefccd43ed3507c9e1a5829398"
+    },
+    {
+      "path": "tables/paired-case.tex",
+      "bytes": 1549,
+      "sha256": "6dae9813b06044a9c4c282b3a7c19a023e7938bf9e0c15b8478a17a11bc1f128"
+    },
+    {
+      "path": "tables/support-counts.tex",
+      "bytes": 745,
+      "sha256": "5826566604f4f3de43a9f868d6b7d3f437f9e9989cb975437929281ccef59525"
+    },
+    {
+      "path": "figures/action-rates.pdf",
+      "bytes": 12655,
+      "sha256": "d12af9919a1ebfbd3ca49c470ddef2b1502a649b210beaee4a4d4cdd233d57f0"
+    },
+    {
+      "path": "figures/architecture.pdf",
+      "bytes": 18462,
+      "sha256": "68dbb094a45a93dd194dcb49f377595519b06a6a53ee8886b96bbe42c2192260"
+    },
+    {
+      "path": "figures/attribution-grid.pdf",
+      "bytes": 21140,
+      "sha256": "cb18fd0a992f4b96eac07f49e1dd376c132e327efe5baf45a2d713edec70d33c"
+    },
+    {
+      "path": "figures/exposure-horizon.pdf",
+      "bytes": 17463,
+      "sha256": "bf7a99858e0408dec578e78a619c8f9751339107eab377b9dce1177fea19d523"
+    },
+    {
+      "path": "figures/paired-effects.pdf",
+      "bytes": 17254,
+      "sha256": "7c543a982811a787610ca5dbe46e8763b82f10d4f10827bdfdeca2330ea43d6a"
+    },
+    {
+      "path": "figures/recorded-cost-quality.pdf",
+      "bytes": 19322,
+      "sha256": "1630921757b90cb252a6c2842207c0d034e6e7f2375a26a4d84d762010156853"
+    },
+    {
+      "path": "figures/repeated-grid.pdf",
+      "bytes": 32420,
+      "sha256": "08f53b0ec08c3a28c82f70b3d30c629d8de49552636c6ee8ccc746202fa4d5eb"
+    },
+    {
+      "path": "scripts/export_evidence.py",
+      "bytes": 15170,
+      "sha256": "2a909933ae64c4cc5ae13c3ed908efc26c671991b4cc6ee4c784f2c793155498"
+    },
+    {
+      "path": "scripts/figures.py",
+      "bytes": 8403,
+      "sha256": "3ef7d3fbe98444537599ffb7eeb39767fe1dc019f141f3bdf64baeca7423b421"
+    },
+    {
+      "path": "scripts/package.py",
+      "bytes": 1711,
+      "sha256": "9900fca604ffd15175a19d54a888a95ca5a18bcf51e028f76f5ac0c591e3291b"
+    },
+    {
+      "path": "scripts/validate.py",
+      "bytes": 6194,
+      "sha256": "00c01f10cff57b0af56f46108a28332810a9c06a9670b2a3d4d5a3dcf3cb539b"
+    },
+    {
+      "path": "evidence/attribution.csv",
+      "bytes": 133939,
+      "sha256": "37c374c4d10fa32148dc7c2477119e29e8f0f8e1e4b58105d0954f5cc5e19c05"
+    },
+    {
+      "path": "evidence/paired-comparisons.csv",
+      "bytes": 5631334,
+      "sha256": "d7c4b8b453d279a8bc38e7ba177606f5e5968d0dcee88c7f0e9cf0ce7f57cf84"
+    },
+    {
+      "path": "evidence/policy-results.csv",
+      "bytes": 10656444,
+      "sha256": "8cc3967e3d317a911f601cec747fbd7c6dfb990f64cd8ac9258893f6fc05b468"
+    },
+    {
+      "path": "evidence/portable-build-check.json",
+      "bytes": 367,
+      "sha256": "0b6026d81d2aa9adfba872cd1856b2b62bc6bacf7209b501795c6164af00f1da"
+    },
+    {
+      "path": "evidence/report-checks.json",
+      "bytes": 975,
+      "sha256": "c31c96f765a8785fec9d3283f8d76b6cef8d2cbb185d795cd1fb5f4576cbf037"
+    },
+    {
+      "path": "evidence/source-manifest.json",
+      "bytes": 6694,
+      "sha256": "8b4fc9346ea0ca9ef90ff8882a3a696dab9e5cc1aab572f8facd5dd1cb236b74"
+    },
+    {
+      "path": "evidence/summary.json.gz",
+      "bytes": 13384589,
+      "sha256": "121bf5d8a127ff4ed6c31f899a1dc786a2750b734a2d2013059b0f8371454df0"
+    },
+    {
+      "path": "evidence/support-counts.csv",
+      "bytes": 2223,
+      "sha256": "c80088600019190458bce4b099aa2001a00c7ad80343fec62ceebb377c39c80f"
+    }
+  ]
+}

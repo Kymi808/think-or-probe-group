@@ -1,0 +1,200 @@
+{
+  "scope": "Completed development evidence; no final-test responses",
+  "sources": [
+    {
+      "file": "protocol.json",
+      "sha256": "ef4c843448b8aa322cc9eb4194385cc6ecfb658f297695168646c920d6621c9d",
+      "bytes": 61236
+    },
+    {
+      "file": "campaign-assessment.json",
+      "sha256": "188b7bcf91dc412ca191bac6045876f2a41d9e314c215d78e82e8d46d3fda59a",
+      "bytes": 70928629
+    },
+    {
+      "file": "campaign-final-audit.json",
+      "sha256": "51d7139c6156ed4c5963ece2b48440b8491029971475e5b5344b1b2992319efe",
+      "bytes": 51551
+    },
+    {
+      "file": "B-fixed-evaluation-metrics.json",
+      "sha256": "3c6da12237896a6e9ccd43cd26444f302df96659ce5f68c023467fbe1ba93312",
+      "bytes": 15813923
+    },
+    {
+      "file": "B-fixed-evaluation-post-audit.json",
+      "sha256": "3ed42dff1064c73905297f41577ad657a871b4192c779cb6ab9939c76e3b9a22",
+      "bytes": 32035
+    },
+    {
+      "file": "C-fixed-evaluation-adapt_S_only-metrics.json",
+      "sha256": "b256bf8f0a2ea9ab6ef9fac6effdfd96efd5e6b8f60120a4d974c092a607d73f",
+      "bytes": 15759948
+    },
+    {
+      "file": "C-fixed-evaluation-adapt_S_only-post-audit.json",
+      "sha256": "2081da18b9e47b3011f38f6c30a6f7c95a87703008be44dd2a43e79c9709c54f",
+      "bytes": 46687
+    },
+    {
+      "file": "C-fixed-evaluation-adapt_E_only-metrics.json",
+      "sha256": "138d752adfa646a520cf275a2d6c097c4ec36417068621f0124691d33f2b6369",
+      "bytes": 15757283
+    },
+    {
+      "file": "C-fixed-evaluation-adapt_E_only-post-audit.json",
+      "sha256": "4d7bacf697ccea24f69abf0c87b18cde47c57154ec580b90488be1bd0331fb9f",
+      "bytes": 47079
+    },
+    {
+      "file": "C-fixed-evaluation-adapt_S_and_E-metrics.json",
+      "sha256": "e3ed0203dcbb2aebd272f05ef2baa60c0e968b5777e2143ec2b9cd8dba9a9565",
+      "bytes": 15751598
+    },
+    {
+      "file": "C-fixed-evaluation-adapt_S_and_E-post-audit.json",
+      "sha256": "5dde5924a96898558585adc8a6a4dbc19ea34e22233d162007510dabf09b299b",
+      "bytes": 47471
+    },
+    {
+      "file": "B-repeated-metrics.json",
+      "sha256": "054f00620bcad2e07dd06673afbe35c6e6c491f286e8edd880010aef97a43c17",
+      "bytes": 22559284
+    },
+    {
+      "file": "B-repeated-post-audit.json",
+      "sha256": "44db253d8a2dbeb0e8aec647b6a19a4821f577ce69f435d7a3daabcfc80e337b",
+      "bytes": 48928
+    },
+    {
+      "file": "C-repeated-adapt_S_only-metrics.json",
+      "sha256": "63dc32860ccc039b3f58563735c87da1347d8bb5ee4e0763d8f3ba4e213324cc",
+      "bytes": 22486759
+    },
+    {
+      "file": "C-repeated-adapt_S_only-post-audit.json",
+      "sha256": "cccb4a0318c0a17f846fbaec1ee37a5eef343ed4e461679c072972ce473d0f58",
+      "bytes": 51303
+    },
+    {
+      "file": "C-repeated-adapt_E_only-metrics.json",
+      "sha256": "f33f40f6031e28a71e57f9ac0cd15015f38d9cea020941aacd59b6f7ece506b5",
+      "bytes": 22502208
+    },
+    {
+      "file": "C-repeated-adapt_E_only-post-audit.json",
+      "sha256": "887965384d9085d1f204f8706ce8ab1a92e80a7c437514ae2a397270611bf3d3",
+      "bytes": 51639
+    },
+    {
+      "file": "C-repeated-adapt_S_and_E-metrics.json",
+      "sha256": "f53b476858d6ca0a55decc2e55977f85c0e771ab6afc12f1a71c6de4ba7b4aff",
+      "bytes": 22469874
+    },
+    {
+      "file": "C-repeated-adapt_S_and_E-post-audit.json",
+      "sha256": "30ee6d98e038d5d9b01c8b5b8c85852aa2768033947d61f9ef961734a4f5ce0f",
+      "bytes": 51863
+    },
+    {
+      "file": "A-metrics.json",
+      "sha256": "d51588e7ef8f474675b45a51b7efe3ba26ec9c155317f8e3de8da38a95957a4d",
+      "bytes": 843679
+    },
+    {
+      "file": "C-attribution-metrics.json",
+      "sha256": "d35332c21482d050d5fe0893dd8ade5cba824e12a2b9e934db6a17cfd5104afa",
+      "bytes": 12818387
+    },
+    {
+      "file": "serving-metrics.json",
+      "sha256": "d7a652904a7e80a451864585cd9c7f729f72a2c6f3e3626287662e88f76158e7",
+      "bytes": 2061218
+    },
+    {
+      "file": "campaign-closeout-recovery-audit-v7.json",
+      "sha256": "7444e8b55d8124efbc448ea15f1f129f4cd35043783709768cef5e8d2f14750e",
+      "bytes": 51941
+    },
+    {
+      "file": "campaign-concurrent-v24-closeout.json",
+      "sha256": "1b9d9171bc1e9e5bb9df81b19dc2c82fa278c920e3299256214aa8085a4503d1",
+      "bytes": 863
+    },
+    {
+      "file": "closeout-tests/normal.json",
+      "sha256": "f632a890f4201ad8eb708e75b990b5a00d3cf81f254a963462ea2569117469a0",
+      "bytes": 149650
+    },
+    {
+      "file": "closeout-tests/optimized.json",
+      "sha256": "310b38a90d9b2ce7b248902a0d1e681097a928808c82599a3f55aa338d2f7ffb",
+      "bytes": 149650
+    },
+    {
+      "file": "A-opportunity-summary.json",
+      "sha256": "0d0e470f735c4a7197b29b2967d6cb78eb1690abe23a743cdd4661bbac004075",
+      "bytes": 745
+    },
+    {
+      "file": "implementation-audit-20261009-v2/summary-values.json",
+      "sha256": "6bfcb48f2d455526e0b9eb9cefcaa292c40e55a28fa01eae5fcd9c6901056f7c",
+      "bytes": 800
+    },
+    {
+      "file": "implementation-audit-20261009-v2/attribution-evidence.json",
+      "sha256": "c0a5edf6e149fb2c772ebb5a21182a58fb901731faa9a8a9a7d2f0661091caba",
+      "bytes": 467862
+    },
+    {
+      "file": "v2/phase-1-report.md",
+      "sha256": "076ed6e89672dc0eecf7ad3b7503555dc3c9c2db571605e534e4fbb92d3b6318",
+      "bytes": 9630
+    },
+    {
+      "file": "v2/phase-2-report.md",
+      "sha256": "a29101ffe2388df7a80db2cdd30926675f75bd1cd0dd7a7663d0921c214b9ea5",
+      "bytes": 15912
+    },
+    {
+      "file": "v2/phase-3b-report.md",
+      "sha256": "6fc11139f774ba7e06bf6242ae10017ec6a57e219a96ec390fdbd909daa8c903",
+      "bytes": 20931
+    },
+    {
+      "file": "v2/phase-5-report.md",
+      "sha256": "16865f87ba42a1b58eb286900fca74fbd7d0ae3fa9840fa114d1d89aee04f9bd",
+      "bytes": 19495
+    },
+    {
+      "file": "v2/phase-7b-report.md",
+      "sha256": "83e465224bb8239f115a32158bb8080832babae21fd014c1e2152150e6075531",
+      "bytes": 3973
+    },
+    {
+      "file": "v2/configs/phase2-baseline-v1.json",
+      "sha256": "a45b5d8a8d239e8a95ece09feeac7d2b90e3a5ea3e0a8ba05b1f700287c9d06e",
+      "bytes": 1463
+    },
+    {
+      "file": "architecture-map.md",
+      "sha256": "b0e2b37ac37a5eba265bfa4cdae30264cd468bd85aeef93adc4aa63852259990",
+      "bytes": 4325
+    },
+    {
+      "file": "report-interpretation-precision.md",
+      "sha256": "83a06fd44f3839ad58240420a04568726afebd0042ee212d43b3d40570422538",
+      "bytes": 1219
+    },
+    {
+      "file": "serving-report.runtime-conditions.md",
+      "sha256": "561fae2673e8c48e6daec657ca72064a89384754080af4c4c29736ddf88286c8",
+      "bytes": 1733
+    },
+    {
+      "file": "implementation-audit-20261009-v2/report.txt",
+      "sha256": "aefd43837f7dfd0bcda3e63d909d4c57ee0bfe212b44ec2a85b04685e4714f3d",
+      "bytes": 15513
+    }
+  ]
+}

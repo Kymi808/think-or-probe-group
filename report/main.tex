@@ -1,0 +1,56 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,longtable,array,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={Think or Probe? Budgeted Computation and Information Acquisition for Sequential Recommendation},pdfauthor={Author One, Author Two, Author Three, Author Four}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\method}{Think-or-Probe}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\full}{\mathrm{FSME}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\title{\textbf{Think or Probe?}\\[0.3em]\Large Budgeted Computation and Information Acquisition\\for Sequential Recommendation}
+\author{Author One \and Author Two \and Author Three \and Author Four}
+\date{October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A recommender facing uncertainty can spend more computation on the evidence it already has (\emph{think}) or serve an item whose feedback should improve later decisions (\emph{probe}). We study how a cheap learned router should allocate four resources: Fast ranking (F), candidate-conditioned Slow processing (S), collaborative Memory (M), and an Explore planner that values hypothetical feedback (E). The environment is built from KuaiRec's dense recorded responses, with 987 meta-training users, 211 validation users, three component seeds, five router seeds, and 432 evaluated settings. Three findings stand out. First, adaptation helps: retraining Slow and Explore on updated states raises five-step repeated reward by about 2\% over Fast, with supported gains in 27 of 54 settings, while the original-component router has none. Second, the router adds little over simpler policies: always-Slow, always-Explore, and a reduced Fast/Explore router match or beat it in key comparisons, and adding Memory is never supported. Third, the gains are hard to predict: predicted and realized resource gains correlate at only 0.02--0.10, and matched controls do not show that extra history, retrieval, or feedback causes the improvement. These are development results on a repeatedly inspected validation split, not independent confirmation.
+\end{abstract}
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\linewidth}
+\textbf{Key findings}
+\begin{itemize}
+\item \textbf{Adaptation helps.} With adapted Slow and Explore, the full router gains about 2\% reward over Fast (4.542 vs.\ 4.453, five steps, zero prices). The original-component router has no supported gain anywhere.
+\item \textbf{Simple policies are as good.} Always-adapted-Slow beats the full router on both reward and net objective at compute price 0.001, and has higher reward in 20 of 54 combined-system settings. Adding Memory to FSE is never supported.
+\item \textbf{Gains are hard to predict.} Correlations between predicted and realized gains are 0.03 (S), 0.02 (M), and 0.10 (E). The router captures only 4--26\% of the oracle headroom.
+\item \textbf{Mechanisms are not established.} No matched control (history vs.\ null, Memory vs.\ global/none, observed vs.\ withheld feedback) meets the support criterion.
+\end{itemize}
+\end{minipage}}
+\end{center}
+\noindent\textbf{Keywords:} sequential recommendation; adaptive computation; information acquisition; learned routing; offline evaluation; reproducibility.
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+\input{sections/introduction}
+\input{sections/method}
+\input{sections/training}
+\input{sections/evaluation}
+\input{sections/results}
+\input{sections/reproducibility}
+\input{sections/discussion}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\clearpage
+\appendix
+\input{sections/appendices}
+\end{document}

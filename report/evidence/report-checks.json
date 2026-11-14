@@ -1,0 +1,42 @@
+{
+  "settings": 432,
+  "supported_against_any": {
+    "reward": 109,
+    "net": 368,
+    "union": 372
+  },
+  "supported_against_all": {
+    "reward": 0,
+    "net": 0
+  },
+  "raw_suites": [
+    {
+      "errors": 0,
+      "expected_failures": 0,
+      "failures": 0,
+      "mode": "normal",
+      "raw_status": "passed",
+      "skipped": 0,
+      "tests_run": 709,
+      "unexpected_successes": 0
+    },
+    {
+      "errors": 0,
+      "expected_failures": 0,
+      "failures": 0,
+      "mode": "optimized",
+      "raw_status": "passed",
+      "skipped": 0,
+      "tests_run": 709,
+      "unexpected_successes": 0
+    }
+  ],
+  "historical_defects_resolved": false,
+  "policy-results.csv": 6912,
+  "support-counts.csv": 64,
+  "attribution.csv": 756,
+  "references": 12,
+  "aggregate_privacy_check": "pass",
+  "status": "pass",
+  "snapshot_sha256": "121bf5d8a127ff4ed6c31f899a1dc786a2750b734a2d2013059b0f8371454df0"
+}

@@ -1,0 +1,69 @@
+\section{Discussion}
+\label{sec:discussion}
+\subsection{What has been established}
+The study establishes that the implemented system can collect matched permitted feedback, fit the specified component/router variants, execute actual repeated policies, and preserve their evidence across interruptions. Within that development setting, updated-state adaptations yield supported improvements over Fast in a substantial subset of repeated comparisons. Prices visibly change the selected resources. These are useful empirical findings even when they do not establish the necessity of the full architecture.
+
+The evidence also gives a more specific negative result than ``routing failed.'' The full router often improves over inexpensive F, yet its incremental advantage over strong reduced or constant policies is much less secure. Matched attribution does not establish that the additional history, retrieved collaboration, or feedback manipulation caused the observed adaptation gains. Gain-prediction diagnostics are weak. This combination suggests that both resource quality and predictable specialization matter; increasing router complexity alone cannot be assumed to create a missing component advantage.
+
+There is no contradiction between a component being individually useful and a full router being unnecessary. A system can gain because an adapted predictor ranks items better, while a simple policy already captures most of that gain. Conversely, a router can be valuable by preserving quality at lower cost without beating the strongest constant policy on unpriced reward. The appropriate claim depends on the objective and comparator. The present measured timing limitations prevent turning that latter possibility into a general production-efficiency claim.
+
+\subsection{Does the router fail because users are unseen?}
+Unseen meta-training or validation users are not automatically impossible to route. A router can generalize if useful comparative differences are encoded in its permitted inputs. The actual evidence here is narrower: eight cheap summaries, some constant or redundant, weakly predict realized resource gains in the inspected fixed-evaluation settings. The audit does not isolate which new representation or training procedure would solve this problem. It also does not show that training-user performance would transfer to independent users merely because a more flexible model fits it.
+
+The restriction on inputs is intentional. Querying all paid components or retrieving hidden action labels before routing would invalidate the resource-allocation question. A richer cheap representation might be a legitimate future intervention, but its computation and leakage boundary would need to be measured. This report does not retrofit such a model or select one after seeing validation outcomes.
+
+\subsection{Could Slow require Explore to become useful?}
+The hypothesis is plausible: informative new feedback might create a history that additional processing can exploit. The adapted S+E system provides an appropriate combined condition, and comparisons with FS and FE are necessary checks. They do not yet establish a reliable interaction. A formal interaction contrast would need to distinguish changes in component training, state visitation, candidate choices, costs, and the fitted policy. The strongest mean in one combined-system cell is not evidence of synergy by itself.
+
+The matched Slow-null and Explore-withheld results further limit the explanation. We have not demonstrated a robust extra-history advantage for the fitted Slow head or a reliable benefit attributable to the withheld observed event. Those negatives do not rule out all complementarity; they prevent presenting complementarity as an established mechanism of the current gains.
+
+\subsection{What does the Memory result mean?}
+Memory was an additional hypothesis about collaborative evidence. It is reasonable to investigate whether admissible neighbor histories help users with limited task-specific evidence. However, this experiment's prefix-zero users retain auxiliary histories, and the primary pools contain substantial rule-based candidate support. It is not a general test of first-ever-user cold start.
+
+Two findings must stay separate. Full FSME does not establish an advantage over FSE anywhere in the declared router matrix. Independently fitted Memory attribution heads also do not establish superiority over their global-only or no-memory controls. Together these weaken a necessity claim for Memory in this implementation. They neither prove that all retrieval is useless nor justify changing the original scientific question to require a successful Memory result. The F/S/E allocation question remains substantive, with its own unresolved comparisons.
+
+\subsection{Why expensive evaluation need not imply expensive serving}
+One production request executes one selected path. Research evaluation executes many matched alternatives, horizons, seeds, states, and feedback branches, and records the evidence required to compare them. Explore also evaluates several candidates across five hypothetical responses, invoking frozen state processing for these branches. The total campaign therefore contains much more work than a single recommendation stream.
+
+User-level parallelism and verified reuse reduced evaluation time without changing the prescribed comparisons. Native MPS workers still share accelerator resources, and parent-side feedback access and journal commits remain controlled. Batched MPS inference was rejected when it changed frozen outputs. More workers or larger batches are not automatically valid scientific substitutions. Operational speed and output equivalence were checked separately.
+
+This distinction explains the campaign's long runtime without claiming that all measured serving performance is acceptable. The local service measurements include deadline misses and fallbacks. A production recommendation about latency would require a controlled deployment benchmark under an agreed workload and hardware specification, not an extrapolation from research collection speed.
+
+\section{Limitations and threats to validity}
+\label{sec:limitations}
+\paragraph{Development exposure.}
+Validation has been inspected repeatedly, and legacy components include validation-selected checkpoints. Newly fitted models respect evaluation-only validation, but the report is not fresh confirmation. Final-test responses remain inaccessible. Effect sizes and supported cells may not reproduce under a new population or independently frozen protocol.
+
+\paragraph{Stationary reward and history semantics.}
+Each observed user--item utility is fixed across hypothetical sequences. The setup does not model fatigue, abandonment, changing preferences, delayed effects, or retention. Auxiliary Big history is not chronological Small prehistory. Capped rewards create ties and restrict opportunity; missing pairs remain unavailable. A five- or ten-step return cannot be interpreted as a measured live-session business outcome.
+
+\paragraph{Candidate opportunity and representations.}
+The initial candidate pool is dominated by rule/graph sources, and the encoder has a fixed 100-event window and one interest. More computation cannot select items outside the permitted opportunity unless a separately evaluated expansion is used. A cheap scalar router also discards much of the representation available inside the components. These design choices bound the questions actually tested.
+
+\paragraph{Planning and continuation mismatch.}
+The response model learns categorical observed utility, not a calibrated posterior over preferences. Its hypothetical histories can differ from realized states, and its continuation approximation can be optimistic. The fixed $H$-trained router recedes without an explicit remaining-horizon input. Explore retains its configured planning horizon near episode end, so its planning objective can extend beyond the scored steps remaining. Training at retained prefixes does not guarantee accurate predictions at later depths. These limitations are preserved rather than repaired after inspecting outcomes.
+
+\paragraph{Attribution controls.}
+The Slow null changes effective capacity as well as information. The withheld event removes both item and utility history context. New matched Memory heads are not the deployed historical head. These controls constrain plausible explanations but do not identify a single causal mechanism in isolation. A nonsignificant contrast is not an equivalence result.
+
+\paragraph{Statistical scope.}
+There are only three component seeds and five router seeds, and some selected recipes are deterministic. Whole-user intervals condition on those fitted models. Large comparison grids are correlated, and the extreme adjusted bootstrap tails have limited resolution. No joint error control covers the entire history of exploratory development. The report preserves uncertainty and individual seed behavior rather than selecting a favorable seed.
+
+\paragraph{Runtime and historical numerical limitations.}
+The known MPS embedding-backward gradient-repeatability limitation and historical forward assertion remain unresolved. Historical training used the affected operation family; neither corruption of its learned outcomes nor harmlessness of the discrepancy is established. Later inference/CPU-training guards qualify prospective work but do not repair historical results. Passing a later full suite does not resolve an intermittent limitation.
+
+\paragraph{Cost comparability.}
+Recorded costs span warm-only and more complete timing scopes, instrumentation, optimized CPU execution, concurrent work, and power/sleep interruptions in the serving benchmark. These conditions can influence learned cost models and price-conditioned decisions. No fastest repetition was selected to hide them. Cross-system timing ratios are not controlled hardware speedups, and the absence of personal device specifications from this submission precludes a hardware-normalized reproducibility claim.
+
+\paragraph{Explore in serving.}
+In the local learned-router service integration, all 95 requested Explore operations fell back to Fast, so Explore was never actually served under the tested deadlines (Section~\ref{sec:reproducibility}). The offline Explore results therefore do not yet show that Explore can run within practical latency budgets.
+
+\paragraph{External baselines.}
+The project contains related-method-inspired components and separate baseline investigations, but no faithful end-to-end DS-Frame comparison in this final protocol. The selected backbone is not interchangeable with every historical SASRec or HSTU experiment. Results cannot validate or refute those external methods or support a state-of-the-art claim across datasets.
+
+\section{Conclusions and bounded future work}
+\method{} turns a broad ``think versus probe'' intuition into a measurable resource-allocation problem with shared inputs, real recorded feedback, explicit costs, and matched alternatives. The completed study supports conditional benefits from updated-state adaptation and some learned policies over Fast. It does not establish that all four resources are necessary, that the full router dominates strong simpler policies, or that the proposed information mechanisms explain the observed gains.
+
+The strongest next scientific step would be an independently frozen confirmation of a small number of claims, with strong reduced/constant baselines and a controlled timing regime. Before such confirmation, candidate interventions include richer permitted gain-predictive features, remaining-horizon-aware targets, and a reward-only feedback control that preserves item exposure. Those are hypotheses for future work, not retroactive fixes or experiments performed for this report. A fresh test should also distinguish component retraining variance from router variance and avoid selecting an operating point on the final evaluation population.
+
+The present contribution is a complete, qualified development result: adaptation can help, resource choice responds to cost, and stronger claims about joint allocation require more evidence. Preserving the negative controls and unresolved qualifications makes that conclusion more useful than declaring success solely from an improvement over Fast.

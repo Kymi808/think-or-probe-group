@@ -1,0 +1,52 @@
+\section{Training, state exposure, and adaptation}
+\label{sec:training}
+\subsection{Historical components and new development fits}
+The original encoder, Fast, Slow, Memory, and response model enter this study with frozen checkpoint identities and their original selection provenance. Some were selected using validation outcomes. The new campaign does not retrospectively remove that exposure or call the entire stack cross-fitted. It asks whether a fixed set of updated-state fits and cheap routers produces useful diagnostic evidence, while retaining the historical results.
+
+The baseline response-aware Transformer was trained on auxiliary next-item targets, followed by the selected dense-retrieval adaptation. That full-data follow-up traversed 10,398,769 training targets per epoch for three epochs per seed. Its auxiliary user-macro Recall@20 increased from the earlier bounded dense model's 0.066659 to 0.103519, versus 0.084582 for co-visitation. These are historical auxiliary retrieval metrics, not the Small-Matrix sequential utility outcome. They explain the selected representation's provenance without being pooled with the routing experiment.
+
+The original Fast recipe uses pointwise MSE between sigmoid predictions and capped utility, AdamW with learning rate $10^{-3}$ and weight decay $10^{-4}$, gradient clipping at 1, batches of 1,024, and 20 complete epochs. Its selected checkpoints remain fixed. Newly adapted S and matched residual controls retain their architectures and use ten complete epochs, learning rate $10^{-3}$, weight decay $10^{-4}$, clipping at 1, and batches of eight states. Epoch ten is the prescribed endpoint; there is no validation-based early stopping.
+
+The new response predictor takes 214 candidate features plus normalized episode depth, applies a width-64 ReLU layer, and outputs five bin logits. It uses ten epochs and batches of 1,024 pairs. Temperature calibration chooses among $\{0.5,0.75,1,1.5,2\}$ by categorical NLL on disjoint internal meta-training calibration users, breaking ties in the frozen order. The continuation predictor takes eight cheap features, normalized depth, and remaining horizon through a width-32 ReLU layer to one output, trained for ten epochs on actual Fast continuation return divided by horizon. The corresponding continuation sum is used during planning. Its targets come from permitted real rollouts, not hidden validation labels.
+
+Four system variants are retained: original, adapted S only, adapted E only, and adapted S+E. The Fast model and primary Memory stay fixed across these variants. Changing both S and E is a combined intervention; an improvement of that system is not assigned to either mechanism without its corresponding comparison.
+
+\subsection{Three training-state distributions}
+\paragraph{Fast occupancy.}
+For each user/component-seed pair, Fast generates a five-step trajectory. Prefixes 0, 1, and 5 define the retained states. Labels evaluate each initial resource followed by Fast, with horizons 2, 5, and 10 derived from the same deterministic continuation where valid. This gives a simple training distribution close to the inexpensive baseline's behavior.
+
+\paragraph{Resource mixture.}
+The fixed collection budget retains one length-five trajectory for each F/S/M/E resource per meta-training user and component seed, using the declared equal resource exposure. Prefixes 0, 1, and 5 are retained for each trajectory. Duplicate states retain their prescribed weights rather than being discarded after observing their outcomes. This expands exposure beyond states induced by Fast alone, while keeping the budget and resource balance fixed.
+
+\paragraph{Router aggregation.}
+One additional collection/refitting round uses the initial mixture router at router seed 566 and prices $(0.001,0)$. Each meta-training user is visited by an outer-fold-held-out collection router. The new training distribution assigns equal mass to original mixture states and the collected-router states for each user. Labels evaluate the first resource followed by the frozen initial router, while Fast-continuation labels remain available on the same states. The continuation checkpoint is frozen before collection. This is a finite diagnostic response to occupancy shift, not an open-ended policy-improvement loop.
+
+These are training exposures. The validation comparisons use matched starting users and Fast-generated prefixes so that different systems are compared from the same initial evidence. Once repeated policies begin, their own actions and feedback induce different future states. Training-exposure differences therefore should not be described as separate independent validation samples.
+
+\subsection{User separation and nested predictions}
+The 987 meta-training users are divided into 789 component-fitting users and 198 router-recipe selector users for recipe selection. Selection-phase adapted components exclude selector users. For final router-training labels, new components use three deterministic user folds; the component producing a user's prediction excludes that user's fold. Within each permitted fitting population, the last 20\% in the frozen hash order form the internal calibration subset, separate from response/continuation fitting.
+
+Aggregation adds another separation requirement: an outer-held-out user must not influence the collection router through adapted-component labels used to train it. Two deterministic inner user folds produce those labels while excluding the outer held fold. These nested scopes prevent a newly fitted component from making in-sample predictions that masquerade as excluded-user training evidence. They do not erase exposure in the legacy models or make the final development validation independent.
+
+Feature centering and scaling are fitted only on the fitting population. Zero-variance features receive scale one. Costs, random action frequencies, and uncertainty thresholds are likewise fitted using allowed training data. The validation partition is not used to choose a new recipe, calibration temperature, state exposure, seed, price, or stopping epoch. Comparisons after inspecting validation remain descriptive development analyses even when they preserve these fitting boundaries.
+
+\subsection{Router recipe budget and selection}
+Every system, training exposure, action set, and horizon uses the same six candidates:
+\begin{enumerate}
+\item Ridge regression on raw returns, regularization $\alpha=1$.
+\item Ridge regression on F-relative gains, $\alpha=1$.
+\item A depth-three multi-output gain tree with at least 20 distinct users per leaf.
+\item A depth-five gain tree with the same user constraint.
+\item A raw-return MLP with ReLU widths 32 and 16.
+\item A gain MLP with the same widths.
+\end{enumerate}
+Trees use nine training-only quantile cut candidates per feature and deterministic tie handling. MLPs train for 20 complete epochs with AdamW, learning rate $10^{-3}$, weight decay $10^{-4}$, clipping at 1, and batches of 256. The selected endpoint is the final epoch. Weighted fitting equalizes user mass and preserves the declared within-user state weights.
+
+The selection score is internal user-macro raw-Q MSE, averaged equally over all component and router seeds. The minimum score selects the recipe; ties follow the fixed recipe order. Final models of that recipe are fitted on the full permitted meta-training population with excluded-user new-component predictions. No best-seed selection occurs. Deterministic selected recipes can produce identical outcomes across router seeds; repeated identical results are not five independent demonstrations.
+
+The selector optimizes prediction error, not validation reward or a price-specific utility frontier. That is a documented design choice and possible limitation. A model can predict absolute return well while poorly predicting small differences between resources. The gain recipes address part of this concern, but their presence alone does not establish decision-optimal routing.
+
+\subsection{What kind of learning is this?}
+The environment and repeated policy are sequential decision problems, and the targets encode future consequences. However, the router is fitted by supervised regression on collected action-return labels. There is no policy-gradient objective, online user exploration loop, or jointly trained end-to-end reinforcement-learning controller. The aggregation/refitting step resembles approximate policy improvement in motivation, with a frozen continuation and a bounded round. Describing every repeated-policy evaluation as reinforcement learning would confuse evaluation of a sequential policy with its optimization procedure.
+
+Similarly, deployment does not retrain weights after each click or watch. It updates the observed state and recomputes predictions using frozen models. Periodic retraining is a possible operational extension, but its frequency, cost, and benefit were not evaluated here. Expensive research counterfactual collection should not be equated with the work needed to serve one selected recommendation.

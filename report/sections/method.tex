@@ -1,0 +1,103 @@
+\section{Problem formulation and data semantics}
+\label{sec:problem}
+\subsection{Recorded-response environment}
+Let $u$ denote a user and $i$ an available item. The environment assigns the observed pair a fixed utility
+\begin{equation}
+ r(u,i)=\min\{\operatorname{watch\_ratio}(u,i),1\}.
+\end{equation}
+The model does not receive this value until the item is served, except through explicitly scoped meta-training label construction. An absent user--item pair is unavailable, not a zero reward. The capped utility is the primary outcome throughout this development experiment; no alternative reward is selected after inspecting results.
+
+The state $s_t$ consists of admissible auxiliary history, feedback already revealed during the episode, the request index, and served-item/availability bookkeeping. The encoded window retains the most recent 100 observed events. A scored horizon of $H=10$ therefore means ten additional recommendations, not a ten-event maximum history. Similarly, prefix zero means no added Small-Matrix reveal in that episode; it does not mean the user has no auxiliary history. Cold-start claims based solely on prefix zero would be incorrect.
+
+All resources obey the same observation rule. After resource $a_t$ chooses item $i_t$, the environment reveals $r(u,i_t)$, appends its observed event, and removes $i_t$ from subsequent availability. The next representation and candidate pool are recomputed. Hypothetical Explore branches clone the state and do not write fabricated observations to the real episode. Ties use deterministic item ordering. No policy is allowed to obtain evaluator-owned counterfactual labels as a pre-action feature.
+
+Big Matrix is auxiliary interaction data, not certified chronological prehistory of Small Matrix. The frozen pair-disjoint protocol excludes direct overlap with the Small user--item universe; the local data audit found no rows requiring removal on that criterion. This does not make all auxiliary users disjoint from the Small population. It is important to distinguish pair exclusion, user separation for new component fitting, and exclusion of the whole Small cohort from the Memory bank. New Small reveals use zero time gaps and define a stationary intervention sequence, not a recovered timeline of human behavior.
+
+\subsection{Populations and task boundaries}
+The local KuaiRec release contains 1,411 Small-Matrix users, 3,327 items, and 4,676,570 available pairs. A deterministic response-independent hash order with seed 566 assigns 987 users to meta-training, 211 to validation, and 213 to a reserved final-test partition. The first two partitions contain 3,271,186 and 699,402 available pairs, respectively. Counts for the reserved partition are structural metadata; its responses were not accessed for this report or campaign.
+
+The auxiliary Big Matrix contains 12,530,806 logged rows over 7,176 users and 10,728 items. Exact full-record deduplication leaves 11,564,987 events. Different timestamps or interaction fields are retained even for repeated user--item pairs. This avoids treating distinct observed events as accidental copies. Backbone and dense-retrieval development use their own frozen auxiliary targets and selection records. The Small validation users are not a fresh independent test of those later development decisions.
+
+Three component seeds, 566--568, and five router seeds, 566--570, are retained equally. Evaluation starts from Fast-generated prefixes 0, 1, and 5, and scores total horizons 2, 5, and 10, including the first recommendation. Five steps is the primary horizon. No best seed, favorable prefix, or shorter episode is substituted for the specified population.
+
+\subsection{Two resource-allocation questions}
+For a resource $a$ and a fixed continuation policy $\pi_0$, define
+\begin{equation}
+ Q_H^{a\rightarrow\pi_0}(s)=r_0^a+\sum_{t=1}^{H-1}r_t^{\pi_0\mid a},
+ \qquad R_H=R_{\mathrm{immediate}}+R_{\mathrm{future}}.
+ \label{eq:continuation}
+\end{equation}
+The first-resource question chooses one resource at the matched initial state and then follows Fast for the remaining steps. It isolates an initial intervention and its downstream consequences under a common continuation rule. It does not evaluate a policy that keeps paying for the same resource.
+
+Repeated routing instead applies a resource policy $\pi(s_t)$ at every step. Each policy receives feedback from its own served items and develops its own state. A repeated always-S baseline executes S at every step; an S-then-F baseline executes S once. The distinction applies equally to Memory, Explore, and the no-memory control. Some historical machine-readable keys retain a first-resource name in repeated reports; the explicit policy semantics and the supplements accompanying this paper resolve that naming compatibility issue.
+
+Figure~\ref{fig:architecture} summarizes one decision step: the router reads cheap summaries of the permitted state, only the selected resource runs, and the served item's real response updates the state for the next step. The measured objective is
+\begin{equation}
+ J_H=\sum_{t=0}^{H-1}r(u,i_t)-\lambda_c C_H-\lambda_i N_{E,H},
+ \label{eq:objective}
+\end{equation}
+where $C_H$ is accounted compute time in milliseconds and $N_{E,H}$ is the count of deliberate Explore selections. Compute prices are $0$, $0.001$, and $0.01$ utility units per millisecond; information prices are $0$ and $0.01$ utility units per Explore selection. The second price is a modeling preference for limiting deliberate probes, not a claim that other resources lack feedback or that a measured bit of information has this price. Raw reward, immediate/future reward, compute, and probe count remain separately reported.
+
+\section{System architecture}
+\label{sec:architecture}
+\begin{figure}[tb]
+\centering\includegraphics[width=\linewidth]{figures/architecture.pdf}
+\caption{Resource selection and real-feedback execution. The deployed policy sees only permitted pre-action evidence. Counterfactual response tables belong to training/evaluation infrastructure, not to this decision path. Only the selected paid resource executes.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Shared encoder, candidates, and Fast}
+The response-aware backbone is a causal Transformer with hidden width 64, two blocks, four attention heads, a 100-event maximum window, and training dropout 0.1. Its inputs include item/category information and observed utility. Learned-query pooling produces a single-interest representation. The selected dense-retrieval follow-up adapts one top Transformer block and the final normalization during its historical training; the resulting encoder is frozen for the development routing campaign. Official HSTU execution was not validated in the native environment, and a separate SASRec check does not change which backbone the final system actually uses.
+
+The shared candidate union combines dense retrieval, co-visitation, popularity, and category sources under structural eligibility and served-item exclusion. Approximate nearest-neighbor machinery uses HNSW-style indexing \citep{hnsw}; query cost, filtering, and IPC are operational work rather than free features. Candidate construction does not inspect hidden response values. The final pool and features depend on the current permitted history and are rebuilt after reveals.
+
+Each candidate has 214 features, including query/item/product vectors, similarity, source flags/scores/ranks, overlap, training popularity and co-visitation, static category affinity and missingness, and observed-history summaries. Fast is a scalar-logit DCNv2-style network: two rank-16 cross layers in parallel with a ReLU MLP of widths 128 and 64, followed by one output projection. Its utility prediction is the sigmoid of that logit. A matched MLP-only model and heuristic controls were evaluated in the historical Fast stage. DCNv2 is the frozen primary designation; the evidence does not establish that it significantly outperforms the matched MLP.
+
+Fast is both a useful default and an essential reference. A router that beats a weak model but not a stronger inexpensive baseline may have little allocation value. The historical Fast qualification establishes performance against declared heuristic controls in this testbed, not state-of-the-art next-item prediction across unrelated protocols.
+
+\subsection{Slow: candidate-conditioned processing of existing history}
+Slow adds a residual to the frozen Fast logit:
+\begin{equation}
+ \widehat r_S(s,i)=\sigma\bigl(z_F(s,i)+g_S(x_{s,i},H_s)\bigr).
+ \label{eq:slow}
+\end{equation}
+Candidate features project from 214 to 64 dimensions. Two four-head candidate-to-history attention layers read the 64-dimensional encoded history, with residual $64\rightarrow128\rightarrow64$ feed-forward blocks. There is no candidate-to-candidate attention. The final $64\rightarrow1$ residual projection is initialized to zero, so epoch-zero composed scores equal Fast; the attention internals themselves are randomly initialized.
+
+History keys and values are projected once per layer per request and reused across candidate chunks of 256. Padding is zeroed before projection and masked during attention. Cache bindings include the state, candidate/request identity, parameter versions, and mask/mode information; changed feedback invalidates the request cache. These details matter because stale state or incorrect mask reuse could mimic a failed history mechanism.
+
+The adapted S head keeps this architecture and is trained on updated states. Its matched null head has the same parameterization but receives zero history with one fixed valid null token. It cannot recover the real history or mask. This controls for an additional trained residual, but does not equalize effective representational capacity: attending to a constant token and attending to a full sequence are different functions. A single-head target-attention diagnostic is retained separately.
+
+\subsection{Memory: admissible collaborative evidence}
+Memory queries a frozen bank of historical auxiliary contexts and aggregates ten additional features for each candidate. A residual head receives the resulting 224-dimensional input. The primary downstream Memory is the selected eligibility-aware historical version. Its fixed catalog contains 827,044 entries from an original million-entry bank and excludes the Small cohort as source entries. A single discovery call obtains at most 256 candidates, which are filtered before retaining up to 128 neighbors. No new entries are inserted during the development experiment.
+
+The primary action rescores items within the shared candidate pool. Candidate expansion is a distinct diagnostic, capped at 32 additional items and compared with Fast scoring the identical expanded pool. This prevents extra candidate opportunity from being silently attributed to retrieval features. Memory's original no-memory residual is also preserved as a separate control, not renamed as Fast.
+
+New matched Memory heads compare full features, global-only fields, and no Memory features using the same input architecture and fitting budget. These heads answer an attribution question. They are not substituted for the original Memory head inside the adapted S/E routers. Consequently an attribution finding for this new family would not automatically explain the deployed primary head.
+
+\subsection{Explore: approximate value of hypothetical feedback}
+Explore first forms a safe candidate set: the top $B$ Fast candidates whose predicted utility is within 0.05 of the best Fast prediction. For each candidate, a categorical response model supplies probabilities over five utility bins with boundaries 0.25, 0.5, 0.75, and 1. The representative response for a bin is its fitting-user empirical mean; an empty bin uses its midpoint.
+
+For planning horizon $L$, the score has the schematic form
+\begin{equation}
+ \widehat V_E(s,i)=\sum_{b=1}^{5}p_\psi(b\mid s,i)
+ \left[\bar r_b+\widehat V_F\bigl(T(s,i,\bar r_b),L-1\bigr)\right].
+ \label{eq:explore}
+\end{equation}
+Each hypothetical state contains the candidate and representative observed response, with the item removed from future availability. This is one enumeration over response bins, not recursive access to hidden real outcomes. With one step remaining, continuation uses response-scored Fast. With four steps remaining, it uses a bounded learned Fast-continuation model. The selected item then receives its genuine recorded feedback in the real rollout.
+
+The original planner uses $B=4$ and $L=2$. The development matrix separately changes the response model, increases planning to five steps, increases the candidate budget to 16, and combines those changes. The adapted E system uses the combined variant, $B=16,L=5$, while the matched diagnostic matrix retains the intermediate variants. Longer evaluation episodes do not change the original planner's two-step horizon.
+
+Greedy response prediction, random selection within the safe pool, response uncertainty, novelty, and withheld-response continuation are distinct controls. The withheld control scores the same real first reward and removes the same served item, but omits that event from the continuation representation. It removes the item token, utility, and effects on positions/window eviction together. It is therefore not a pure reward-value ablation holding exposure history fixed.
+
+\subsection{Cheap resource routing}
+The router receives exactly eight scalar fields: Fast-score entropy, top-two score margin, history length, history distinct-item support, a retrieval-source disagreement proxy, an out-of-distribution proxy, a training-frequency proxy, and interest disagreement. The last is identically zero for the single-interest backbone. The OOD and frequency proxies are complementary transformations of the same feature; nominal dimensionality should not be confused with eight independent signals. IDs, response lookup keys, paid resource outputs, and realized counterfactual labels are excluded.
+
+For each permitted action set, the router predicts raw continuation values, directly or through gains relative to F. A gain model learns $\widehat Q_F$ and $\widehat G_a\approx Q_a-Q_F$, then reconstructs $\widehat Q_a=\widehat Q_F+\widehat G_a$. It chooses
+\begin{equation}
+ \pi(s)=\operatorname*{arg\,max}_{a\in\mathcal A(s)}
+ \left[\widehat Q_a(s)-\lambda_c\widehat C_a(s)-\lambda_i\widehat I_a(s)\right].
+ \label{eq:router}
+\end{equation}
+Costs and expected probe counts are fitted from permitted training outcomes using medians within candidate-count tertiles. These are horizon-level estimates tied to the labeled continuation. Realized evaluation costs are accounted from executed work. A repeated policy reuses its fixed $H$-trained router at each decision; it does not become an exact remaining-horizon dynamic program.
+
+The action sets are FSME, FS, FM, FE, FSE, FME, and FSM. Removing a resource yields a separately fitted reduced router under the same recipe budget, rather than simply masking the full router at evaluation time. This allows the simpler policy to adapt its predictions to its own available actions.
