@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Think, Probe, or Retrieve?</title>
+<meta name="description" content="A research project page for a deep learning course report on adaptive inference in recommender systems. It shows the title, authors, abstract, headline results and a page-by-page reader for the full paper. Looks like an academic paper landing page with a large paper viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, scholarly, confident about an honest negative result
+   IDEA: the paper itself, laid out like a conference project page
+   PICTURE: the paper pages in a large snap-scroll reader
+   COLOUR and TYPE: white, ink, signal green band; Space Grotesk + Inter
+   LAYOUT: title band, green findings band, reader, abstract, citation */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--mut:light-dark(#4a4f57,#a9bcb1);--g:#00a862;--mist:light-dark(#eafaf2,#0d2419);--line:light-dark(#d9e4dd,#1f3a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.w{max-width:1240px;margin:auto}
+h1,h2{font-family:"Space Grotesk",sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 16px}
+h1{font-size:clamp(32px,5vw,52px)}h1 small{display:block;font-size:.5em;font-weight:500;color:var(--mut);margin-top:10px}
+h2{font-size:28px}
+.au{font-size:17px}.af{color:var(--mut);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
+.btns a.p{background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.hi{background:var(--g);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:8px}
+.stats b{display:block;font:700 clamp(32px,4vw,46px)/1 "Space Grotesk",sans-serif}.stats span{font-size:15px}
+.hi h2{color:#fff}.lead{font-size:17px;max-width:70ch}
+.rd{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px}
+.rd figure{flex:0 0 min(620px,88%);margin:0;scroll-snap-align:center}
+.rd img{width:100%;display:block;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.12);background:#fff}
+.rd figcaption{font-size:13px;color:var(--mut);margin-top:6px;text-align:center}
+.nav{display:flex;gap:10px;align-items:center}.nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px}
+.ab{background:var(--mist)}.ab p{max-width:70ch;font-size:17px}
+pre{background:var(--mist);padding:16px;border-radius:8px;font-size:13px;overflow-x:auto}
+footer{color:var(--mut);font-size:13px}
+</style></head><body>
+<header class="band"><div class="w">
+<h1>Think, Probe, or Retrieve?<small>Adaptive inference and information acquisition for recommendation</small></h1>
+<p class="au">Atharva Akash Nilawar, Kevin Kim, Kyle Zeng, Nicole Ly</p>
+<p class="af">CSCI 566 Deep Learning and Its Applications, University of Southern California, Fall 2026</p>
+<div class="btns"><a class="p" href="paper.pdf">Paper (PDF)</a><a href="#paper">Read online</a><a href="https://github.com/Kymi808/think-or-probe-group">Code on GitHub</a></div>
+</div></header>
+<section class="band hi"><div class="w">
+<h2>Retraining helps, but the router does not get the credit</h2>
+<p class="lead">When should a recommender think harder or seek more information? We let a cheap learned router choose among four actions (Fast, Slow, Memory, Explore) across 432 settings on KuaiRec.</p>
+<div class="stats">
+<div><b>+0.089</b><span>Five-step reward over Fast with adapted Slow and Explore (4.542 vs 4.453, about 2%)</span></div>
+<div><b>4.543</b><span>Frequency-matched random routing, matching the full router</span></div>
+<div><b>0 / 432</b><span>Settings where Memory adds supported value</span></div>
+<div><b>r &le; 0.10</b><span>Correlation of predicted and realized per-action gains</span></div>
+</div></div></section>
+<section class="band" id="paper"><div class="w">
+<div class="top"><h2>The paper</h2></div>
+<p><a href="paper.pdf">Open or download the PDF</a></p><iframe src="paper.pdf" title="Paper PDF" style="width:100%;height:85vh;border:1px solid var(--line);border-radius:6px"></iframe>
+<h2 style="margin-top:40px">Poster</h2><img src="poster.png" alt="Project poster" style="width:100%;border-radius:6px;border:1px solid var(--line)">
+</div></section>
+<section class="band ab"><div class="w">
+<h2>Abstract</h2>
+<p>When a recommender is uncertain, it can process the user's history more deeply, borrow evidence from similar users, or serve an item whose feedback supplies new evidence. We ask whether a cheap learned router can choose among four such actions (Fast, Slow, Memory, Explore) and whether prediction uncertainty signals when extra inference pays off. Using a recorded-response environment built from the dense KuaiRec matrix, we evaluate 432 settings on 211 validation users. Retraining Slow and Explore on the states the system visits raises five-step reward by about 2% over Fast; the original-component router never beats Fast. However, this gain is matched by constant policies (always-Slow, always-Explore) and by frequency-matched random routing, so we cannot credit it to learned routing. Memory never adds supported value in our implementation, matched controls do not identify a mechanism, and predicted per-action gains correlate with realized gains at only 0.02 to 0.10. We therefore find no evidence that uncertainty identifies when extra inference helps, though we do not yet test this directly. All results are development results; the 213 test users remain unopened.</p>
+</div></section>
+<section class="band"><div class="w">
+<h2>Cite</h2>
+<pre>@misc{nilawar2026think,
+  title  = {Think, Probe, or Retrieve? Adaptive Inference and
+            Information Acquisition for Recommendation},
+  author = {Nilawar, Atharva Akash and Kim, Kevin and Zeng, Kyle and Ly, Nicole},
+  year   = {2026},
+  note   = {CSCI 566 course project, University of Southern California}
+}</pre>
+<footer>Course project report. Not peer reviewed.</footer>
+</div></section>
+</body></html>
